@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Fact-Checking : Bilan des Promesses de Georges-Louis Bouchez (Décembre 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 245px;
+      max-height: 360px;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .chart-container {
+        height: 295px;
+      }
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .tab-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+    .tab-inactive:hover {
+      background-color: #F1F5F9;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (min-width: 768px) {
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900 pb-20 md:pb-0">
+  <!-- Chosen Palette: Warm Stone & Civic Navy (Background #F8F7F4, Cards #FFFFFF, Primary Navy #1E3A5F, Semantic Emerald #15803D, Amber #B45309, Crimson #B91C1C) -->
+  <!-- Application Structure Plan: Mobile-first responsive SPA organized into four focused views: (1) Synthèse (Overview KPIs in a horizontal snap-carousel on mobile, clickable Doughnut status breakdown, Gap Benchmark chart, and collapsible 3 key takeaways); (2) Les 15 Promesses (collapsible mobile filter drawer, lightweight scannable cards with tap-to-open bottom-sheet legal/statistical dossier, plus desktop table toggle); (3) Chiffres Clés (single-chart selector on mobile and 2x2 grid on desktop for Budget, Unemployment ONEM, Wallonia 3%/Vignette, and Prisons); (4) Organismes (filterable directory of 18 independent non-MR institutions). On mobile, a compact sticky header with an interactive dropdown menu and a fixed bottom navigation bar let users explore one clean section at a time without vertical overload, while desktop displays the full multi-section layout. -->
+  <!-- Visualization & Content Choices: 1. Status Breakdown (Doughnut Chart, Chart.js Canvas) -> Inform & Cross-filter -> Tapping slices filters the Promise Explorer -> Clarifies the 2/10/3 split at a glance. 2. Promises vs Measured Reality (Horizontal Bar Chart, Chart.js Canvas) -> Compare -> Highlights key numerical gaps (500 EUR vs 8.47 EUR, 33.3% vs 15.6% job return, 80% vs 67.6% employment). 3. Public Deficit & Debt Trajectory (Combo Bar/Line Chart, Chart.js Canvas) -> Change -> Tracks ICN/BNB/EU data 2024-2027 against the 3% Maastricht threshold. 4. Unemployment Exit Outcomes (Grouped Bar Chart, Chart.js Canvas) -> Compare -> Contrasts GLB's "three thirds" claim with ONEM's Sept 2026 monitoring (137,130 cases). 5. Walloon Mobility & Housing (Interactive Toggle Bar Chart, Chart.js Canvas) -> Compare -> Switches between net highway vignette surcharge (+25 to +85 EUR) and 3% registration tax transaction surge. 6. Prison Overcrowding & Floor Mattresses (Combo Bar/Line Chart, Chart.js Canvas) -> Change -> Illustrates 13,600 inmates vs 11,050 capacity and 750 floor mattresses. All visualizations use HTML5 Canvas via Chart.js with responsive resizing, 15-char label wrapping, and custom tooltips. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="bg-[#1E3A5F] text-white border-b border-slate-700 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 md:h-auto md:py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 md:w-9 md:h-9 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-base md:text-lg shrink-0">⚖️</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-tight truncate">Bilan Factuel : Promesses GLB</h1>
+            <span class="text-[10px] sm:text-xs font-semibold px-1.5 py-0.5 rounded bg-white/15 text-amber-200 border border-white/20 shrink-0">Déc. 2026</span>
+          </div>
+          <p class="hidden md:block text-xs text-slate-300">Vérification croisée : Moniteur belge &amp; organismes indépendants hors MR</p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation principale bureau" class="hidden md:flex flex-wrap gap-1.5 text-sm">
+        <a href="#synthese" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 font-medium transition">1. Synthèse</a>
+        <a href="#explorateur" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 font-medium transition">2. Les 15 Promesses</a>
+        <a href="#indicateurs" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 font-medium transition">3. Chiffres Clés</a>
+        <a href="#sources" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 font-medium transition">4. Organismes</a>
+      </nav>
+
+      <button type="button" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileDropdownMenu" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/15 active:bg-white/25 border border-white/20 text-xs font-bold tracking-wide shrink-0 min-h-[38px]">
+        <span id="mobileMenuIcon" class="text-sm leading-none">☰</span>
+        <span>Menu</span>
+      </button>
+    </div>
+
+    <div id="mobileDropdownMenu" class="hidden md:hidden bg-[#162C49] border-t border-slate-700/80 px-4 py-3.5 space-y-3 shadow-xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Aller à une rubrique</div>
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <button type="button" data-mobile-nav="synthese" class="mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/15 text-white text-left">
+          <span>📊</span><span>1. Synthèse</span>
+        </button>
+        <button type="button" data-mobile-nav="explorateur" class="mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/10 text-slate-200 text-left">
+          <span>📋</span><span>2. 15 Promesses</span>
+        </button>
+        <button type="button" data-mobile-nav="indicateurs" class="mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/10 text-slate-200 text-left">
+          <span>📈</span><span>3. Chiffres Clés</span>
+        </button>
+        <button type="button" data-mobile-nav="sources" class="mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/10 text-slate-200 text-left">
+          <span>🏛️</span><span>4. Organismes</span>
+        </button>
+      </div>
+
+      <div class="pt-2.5 border-t border-slate-700/80 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-semibold text-white">Mode d'affichage mobile</div>
+          <div class="text-[11px] text-slate-300">Un onglet à la fois pour éviter de trop scroller</div>
+        </div>
+        <button type="button" id="mobileAllSectionsToggle" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold shrink-0">
+          Tout afficher
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 md:space-y-14">
+
+    <section id="synthese" class="app-section space-y-4 sm:space-y-6">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 border border-stone-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E3A5F] bg-slate-100 px-2.5 py-1 rounded-full">Vue d'ensemble · 10 déc. 2026</span>
+          <span class="hidden sm:inline text-xs text-slate-500">Gouvernement « Arizona » (fév. 2025) &amp; Bruxelles (fév. 2026)</span>
+        </div>
+        <h2 class="text-lg sm:text-3xl font-extrabold text-slate-900 leading-snug">Entre virage législatif voté et réalité mesurée</h2>
+
+        <p class="hidden sm:block text-slate-600 leading-relaxed text-base max-w-4xl mt-3">
+          Cette section synthétise l'état de réalisation des engagements phares portés par le président du Mouvement réformateur (MR) au <strong>10 décembre 2026</strong>. Chaque promesse est confrontée aux textes officiels publiés au <em>Moniteur belge</em> et aux statistiques d'organismes publics ou académiques indépendants du MR (Cour des comptes, BNB, ICN, Bureau fédéral du Plan, Statbel, ONEM, INAMI, SPF Finances, Cour constitutionnelle, Commission européenne).
+        </p>
+
+        <div class="sm:hidden mt-2">
+          <button type="button" id="toggleMethodMobile" class="text-xs font-semibold text-[#1E3A5F] inline-flex items-center gap-1 py-1">
+            <span>Méthodologie &amp; contexte (hors MR)</span>
+            <span id="methodArrow">▾</span>
+          </button>
+          <p id="methodTextMobile" class="hidden text-xs text-slate-600 leading-relaxed mt-1.5 bg-stone-50 p-3 rounded-xl border border-stone-200">
+            Vérification au <strong>10 décembre 2026</strong> sur base des lois publiées au <em>Moniteur belge</em> et des chiffres d'organismes indépendants du MR (Cour des comptes, BNB, ICN, BFP, Statbel, ONEM, INAMI, SPF Finances, Cour constitutionnelle, Commission UE).
+          </p>
+        </div>
+
+        <div class="mt-4 sm:mt-6">
+          <div class="flex items-center justify-between md:hidden mb-1.5 text-[11px] text-slate-500 font-medium">
+            <span>4 repères clés</span>
+            <span>← Glisser →</span>
+          </div>
+          <div class="flex md:grid md:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1">
+            <div class="min-w-[78%] sm:min-w-[46%] md:min-w-0 snap-start rounded-xl p-3.5 sm:p-4 bg-stone-50 border border-stone-200 shrink-0">
+              <div class="text-[11px] font-semibold uppercase text-slate-500">Bilan des 15 promesses</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-900">2 / 15</span>
+                <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Respectées</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600"><strong>10</strong> partielles / en cours · <strong>3</strong> non respectées.</p>
+            </div>
+
+            <div class="min-w-[78%] sm:min-w-[46%] md:min-w-0 snap-start rounded-xl p-3.5 sm:p-4 bg-stone-50 border border-stone-200 shrink-0">
+              <div class="text-[11px] font-semibold uppercase text-slate-500">Déficit &amp; Dette (ICN/BNB)</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold text-red-700">5,2 %</span>
+                <span class="text-[11px] font-semibold text-red-700 bg-red-100 px-2 py-0.5 rounded">Cible &lt; 3 %</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600">Déficit prévu à 5,5 % en 2027. Dette : <strong>108,1 % → ~111 %</strong>.</p>
+            </div>
+
+            <div class="min-w-[78%] sm:min-w-[46%] md:min-w-0 snap-start rounded-xl p-3.5 sm:p-4 bg-stone-50 border border-stone-200 shrink-0">
+              <div class="text-[11px] font-semibold uppercase text-slate-500">Exclus au travail (ONEM)</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold text-amber-700">15,6 %</span>
+                <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">vs 33,3 % visés</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600">Sur 137 130 fins de droit : <strong>43,1 % au CPAS</strong>.</p>
+            </div>
+
+            <div class="min-w-[78%] sm:min-w-[46%] md:min-w-0 snap-start rounded-xl p-3.5 sm:p-4 bg-stone-50 border border-stone-200 shrink-0">
+              <div class="text-[11px] font-semibold uppercase text-slate-500">Prisons (2026)</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold text-red-700">750</span>
+                <span class="text-[11px] font-semibold text-red-700 bg-red-100 px-2 py-0.5 rounded">Matelas au sol</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600">~13 600 détenus pour ~11 050 places (124 %).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Statut des 15 engagements</h3>
+              <span class="text-[11px] text-slate-500">Toucher pour filtrer</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Synthèse au 10 déc. 2026. Touchez un bouton pour voir les promesses liées.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="overviewStatusChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 grid grid-cols-3 gap-1.5 text-[11px] sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5 sm:text-xs">
+            <button type="button" onclick="jumpToFilter('Respectée')" class="inline-flex items-center justify-center gap-1 px-2 py-2 sm:py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold active:bg-emerald-100 transition">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span> Tenues (2)
+            </button>
+            <button type="button" onclick="jumpToFilter('Partiellement respectée')" class="inline-flex items-center justify-center gap-1 px-2 py-2 sm:py-1 rounded-lg bg-amber-50 text-amber-800 font-semibold active:bg-amber-100 transition">
+              <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span> Partielles (10)
+            </button>
+            <button type="button" onclick="jumpToFilter('Non respectée')" class="inline-flex items-center justify-center gap-1 px-2 py-2 sm:py-1 rounded-lg bg-red-50 text-red-800 font-semibold active:bg-red-100 transition">
+              <span class="w-2 h-2 rounded-full bg-red-600 shrink-0"></span> Échecs (3)
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Promesses GLB vs Réalité vérifiée</h3>
+              <span class="text-[11px] font-medium text-[#1E3A5F] bg-slate-100 px-2 py-0.5 rounded shrink-0">ONEM · Statbel · SPF</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Écart entre les cibles annoncées par GLB et les chiffres mesurés fin 2026.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="overviewGapChart"></canvas>
+          </div>
+          <p class="mt-3 text-[11px] sm:text-xs text-slate-500 italic">
+            Gain IPP de base fin 2026 : 8,47 €/mois (~69–100 € visés en 2030) ; vignette auto : surcoût net de +25 à +85 €/an malgré « 0 € ».
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white md:bg-transparent rounded-2xl md:rounded-none p-4 md:p-0 border md:border-0 border-stone-200 shadow-sm md:shadow-none">
+        <button type="button" id="toggleTakeawaysMobile" class="w-full md:hidden flex items-center justify-between text-left font-bold text-sm text-slate-900 py-1">
+          <span>📌 Lire les 3 enseignements majeurs du bilan</span>
+          <span id="takeawaysArrow" class="text-slate-500 text-base">▾</span>
+        </button>
+
+        <div id="takeawaysGrid" class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 mt-3 md:mt-0">
+          <div class="bg-stone-50 md:bg-white rounded-xl p-4 sm:p-5 border-l-4 border-emerald-600 border-t border-r border-b border-stone-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700 mb-1">Constat 1 · Victoires législatives</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Réformes structurelles votées</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Droits d'enregistrement à <strong>3 % en Wallonie</strong> (+16,7 % d'actes, Fednot), chômage limité à 2 ans, réforme des pensions (-1,3 pt PIB en 2070, BFP), abrogation sortie du nucléaire, GSM interdits à l'école, nationalité à 1 000 € et fusion des 6 zones de police bruxelloises.
+            </p>
+          </div>
+          <div class="bg-stone-50 md:bg-white rounded-xl p-4 sm:p-5 border-l-4 border-amber-500 border-t border-r border-b border-stone-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-amber-700 mb-1">Constat 2 · Arbitrages &amp; Justice</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Engagements dilués ou reportés</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              « 500 € nets » réduits à <strong>8,47 €/mois</strong> de précompte de base (et 94,5 % avaient déjà 500 € d'écart, UAntwerpen) ; successions wallonnes amputées de moitié ; provinces reportées à 2031 ; Sénat incertain ; 80 524 chômeurs prolongés par la Cour constitutionnelle.
+            </p>
+          </div>
+          <div class="bg-stone-50 md:bg-white rounded-xl p-4 sm:p-5 border-l-4 border-red-600 border-t border-r border-b border-stone-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-red-700 mb-1">Constat 3 · Lignes rouges franchies</div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1.5">Ruptures démenties par les faits</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              « Pas de nouveaux impôts » contredit par la <strong>taxe de 10 % sur les plus-values</strong> (sans exonération à 10 ans), comptes-titres doublés (0,30 %), VVPRbis à 18 % et surcoût reconnu de 25–85 €/an de la vignette ; abandon de la fin des nominations des profs en FWB (500 M€).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:hidden pt-1">
+        <button type="button" onclick="switchMobileSection('explorateur')" class="w-full py-3 px-4 rounded-xl bg-[#1E3A5F] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2">
+          <span>Explorer les 15 promesses en détail</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="explorateur" class="app-section hidden md:block space-y-4 sm:space-y-6 pt-1 md:pt-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 border border-stone-200 shadow-sm space-y-3.5 sm:space-y-5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E3A5F] bg-slate-100 px-2.5 py-1 rounded-full">Comparateur Interactif</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1.5">Les 15 promesses phares de GLB</h2>
+          </div>
+          <button type="button" id="toggleMobileFilters" class="md:hidden px-3 py-2 rounded-xl bg-stone-100 active:bg-stone-200 border border-stone-200 text-xs font-bold text-slate-800 shrink-0 min-h-[38px]">
+            🔍 Filtrer <span id="filterDrawerArrow">▾</span>
+          </button>
+        </div>
+
+        <p class="hidden sm:block text-sm text-slate-600 max-w-4xl">
+          Filtrez par statut, domaine ou mot-clé pour comparer les déclarations initiales de Georges-Louis Bouchez aux textes promulgués et aux chiffres vérifiés hors MR. Touchez une carte pour ouvrir son dossier juridique complet.
+        </p>
+
+        <div id="filtersPanel" class="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-stone-100">
+          <div class="lg:col-span-5 grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5" id="statusFilterGroup">
+            <button type="button" data-status="ALL" class="status-btn tab-active px-2.5 py-2 sm:py-1.5 rounded-lg border text-xs font-semibold transition">Toutes (15)</button>
+            <button type="button" data-status="Respectée" class="status-btn tab-inactive px-2.5 py-2 sm:py-1.5 rounded-lg border text-xs font-semibold transition">✓ Tenues (2)</button>
+            <button type="button" data-status="Partiellement respectée" class="status-btn tab-inactive px-2.5 py-2 sm:py-1.5 rounded-lg border text-xs font-semibold transition">◐ Partielles (10)</button>
+            <button type="button" data-status="Non respectée" class="status-btn tab-inactive px-2.5 py-2 sm:py-1.5 rounded-lg border text-xs font-semibold transition">✕ Échecs (3)</button>
+          </div>
+
+          <div class="lg:col-span-4">
+            <label for="domainFilter" class="sr-only">Filtrer par domaine</label>
+            <select id="domainFilter" class="w-full px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+              <option value="ALL">Tous les domaines politiques</option>
+              <option value="Fiscalité & Budget">Fiscalité &amp; Finances publiques</option>
+              <option value="Travail & Pouvoir d'achat">Travail, Pouvoir d'achat &amp; Chômage</option>
+              <option value="Social & Santé">Pensions &amp; Malades longue durée</option>
+              <option value="Wallonie, Mobilité & Énergie">Wallonie, Mobilité &amp; Nucléaire</option>
+              <option value="Régalien, Institutions & École">Justice, Asile, Institutions &amp; École</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3 relative">
+            <label for="searchInput" class="sr-only">Rechercher une promesse</label>
+            <input id="searchInput" type="text" placeholder="Mot-clé (ex: 500 €, ONEM, taxe...)" class="w-full px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 bg-stone-50 text-xs sm:text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1 border-t border-stone-100 md:border-0 md:pt-0">
+          <div id="resultsCounter" class="font-semibold text-slate-700">15 engagements sur 15</div>
+          <div class="hidden md:flex items-center gap-2">
+            <span>Affichage :</span>
+            <button type="button" id="viewCardsBtn" class="px-2.5 py-1 rounded bg-[#1E3A5F] text-white font-semibold">Cartes détaillées</button>
+            <button type="button" id="viewTableBtn" class="px-2.5 py-1 rounded bg-stone-100 text-slate-700 font-semibold hover:bg-stone-200">Tableau comparatif</button>
+          </div>
+          <span class="md:hidden text-[11px] text-slate-400">Touchez une carte pour les chiffres</span>
+        </div>
+      </div>
+
+      <div id="promisesCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5"></div>
+
+      <div id="promisesTableContainer" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm overflow-x-auto">
+        <table class="min-w-full divide-y divide-stone-200 text-left text-xs sm:text-sm">
+          <thead class="bg-stone-100 text-slate-700 font-bold">
+            <tr>
+              <th class="px-4 py-3">Thème &amp; Promesse originale de GLB</th>
+              <th class="px-4 py-3 whitespace-nowrap">Statut (déc. 2026)</th>
+              <th class="px-4 py-3">Faits vérifiés &amp; chiffres (hors MR)</th>
+              <th class="px-4 py-3">Mesure du respect vs propos originaux</th>
+            </tr>
+          </thead>
+          <tbody id="promisesTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="indicateurs" class="app-section hidden md:block space-y-4 sm:space-y-6 pt-1 md:pt-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 border border-stone-200 shadow-sm space-y-3">
+        <div>
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E3A5F] bg-slate-100 px-2.5 py-1 rounded-full">Analyse Quantitative</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1.5">Les 4 dossiers chiffrés à la loupe</h2>
+          <p class="hidden sm:block text-sm text-slate-600 mt-1 max-w-4xl">
+            Évolution des indicateurs mesurés par les institutions statistiques et budgétaires belges et européennes : finances publiques, devenir des exclus du chômage, réformes wallonnes et surpopulation carcérale.
+          </p>
+        </div>
+
+        <div class="md:hidden pt-1">
+          <label for="mobileChartSelect" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">Choisir le graphique à afficher :</label>
+          <select id="mobileChartSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-stone-50 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+            <option value="0">1. Finances publiques : Déficit &amp; Dette (ICN/BNB)</option>
+            <option value="1">2. Exclus du chômage : GLB vs ONEM (sept. 2026)</option>
+            <option value="2">3. Wallonie : Surcoût Vignette &amp; Immobilier 3 %</option>
+            <option value="3">4. Prisons : Surpopulation &amp; Matelas au sol</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div data-chart-card="0" class="chart-card-item bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">1. Finances publiques : Déficit &amp; Dette</h3>
+              <span class="text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded shrink-0">ICN · BNB · UE</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">
+              Déficit passé à 5,2 % en 2025 (prévu à 5,5 % en 2027) et dette grimpant vers 111 % du PIB, loin du seuil européen de 3 %.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="budgetChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <strong>À retenir :</strong> Moody's a dégradé la Belgique en avril 2026 (Wallonie : A3 → Baa1). Fin déc. 2026, la coalition Arizona reste bloquée sur 10 Md€ d'efforts.
+          </div>
+        </div>
+
+        <div data-chart-card="1" class="chart-card-item hidden md:flex bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">2. Exclus du chômage : GLB vs ONEM</h3>
+              <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded shrink-0">ONEM (30/09/26)</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">
+              « Trois tiers » annoncés par GLB (oct. 2025) face au devenir réel des 137 130 fins de droit mesuré par l'ONEM au 30 sept. 2026.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="unemploymentChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <strong>À retenir :</strong> Retour à l'emploi de 15,6 % (dont 37–49 % d'intérim), deux fois sous la cible (33,3 %), et 43,1 % au CPAS (631 M€ à ~1 Md€ pour les communes, UVCW).
+          </div>
+        </div>
+
+        <div data-chart-card="2" class="chart-card-item hidden md:flex bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">3. Wallonie : Vignette vs 3 %</h3>
+              <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-stone-50 text-xs">
+                <button type="button" id="walloniaTabVignette" class="px-2.5 py-1 rounded-md bg-[#1E3A5F] text-white font-semibold transition">Vignette 2027</button>
+                <button type="button" id="walloniaTabImmo" class="px-2.5 py-1 rounded-md text-slate-700 font-semibold hover:bg-stone-200 transition">Immobilier 3 %</button>
+              </div>
+            </div>
+            <p id="walloniaChartDesc" class="text-xs text-slate-500 mb-3">
+              Solde annuel net (vignette autoroutière moins baisse de taxe de circulation wallonne) : surcoût de +25 € à +85 €/an reconnu par le MR le 2 déc. 2026.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="walloniaChart"></canvas>
+          </div>
+          <div id="walloniaChartFooter" class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <strong>À retenir :</strong> L'art. 7.5 de la directive Eurovignette interdit une compensation intégrale pour les Belges, contredisant la promesse de « 0 € de plus » (juil. 2026).
+          </div>
+        </div>
+
+        <div data-chart-card="3" class="chart-card-item hidden md:flex bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">4. Prisons : Surpopulation &amp; Matelas</h3>
+              <span class="text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded shrink-0">Admin. pénitentiaire</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">
+              Population détenue (face à ~11 050 places) et détenus dormant sur un matelas au sol entre 2023 et 2026.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="prisonChart"></canvas>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <strong>À retenir :</strong> Occupation à 124 % (4e pire taux d'Europe) et pics à 750 matelas au sol : prolongation des libérations anticipées jusque fin 2027.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="app-section hidden md:block space-y-4 sm:space-y-6 pt-1 md:pt-4 pb-4 md:pb-8">
+      <div class="bg-white rounded-2xl p-4 sm:p-8 border border-stone-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3 sm:mb-4">
+          <div>
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E3A5F] bg-slate-100 px-2.5 py-1 rounded-full">Traçabilité &amp; Indépendance</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1.5">18 organismes indépendants (hors MR)</h2>
+          </div>
+
+          <div class="md:hidden">
+            <label for="mobileSourceSelect" class="sr-only">Filtrer les sources</label>
+            <select id="mobileSourceSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-stone-50 text-xs font-bold text-slate-800">
+              <option value="ALL">Toutes les catégories (18 organismes)</option>
+              <option value="Budget & Économie">Budget &amp; Économie</option>
+              <option value="Emploi & Social">Emploi &amp; Social</option>
+              <option value="Droit, Migration & Énergie">Droit, Migration &amp; Énergie</option>
+            </select>
+          </div>
+
+          <div class="hidden md:flex flex-wrap gap-1.5 text-xs" id="sourceFilterGroup">
+            <button type="button" data-cat="ALL" class="src-btn tab-active px-2.5 py-1 rounded border font-semibold">Tous (18)</button>
+            <button type="button" data-cat="Budget & Économie" class="src-btn tab-inactive px-2.5 py-1 rounded border font-semibold">Budget &amp; Économie</button>
+            <button type="button" data-cat="Emploi & Social" class="src-btn tab-inactive px-2.5 py-1 rounded border font-semibold">Emploi &amp; Social</button>
+            <button type="button" data-cat="Droit, Migration & Énergie" class="src-btn tab-inactive px-2.5 py-1 rounded border font-semibold">Droit, Migration &amp; Énergie</button>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4 sm:mb-6 max-w-4xl">
+          Aucune donnée de communication interne du MR n'a été retenue comme preuve de résultat. L'ensemble des faits provient du <em>Moniteur belge</em> et des institutions publiques, juridictionnelles ou académiques ci-dessous.
+        </p>
+
+        <div id="sourcesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav aria-label="Barre de navigation mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-4px_15px_rgba(15,23,42,0.06)]">
+    <div class="grid grid-cols-4 h-16">
+      <button type="button" data-bottom-tab="synthese" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#1E3A5F] font-bold border-t-2 border-[#1E3A5F]">
+        <span class="text-base leading-none">📊</span>
+        <span class="text-[11px]">Synthèse</span>
+      </button>
+      <button type="button" data-bottom-tab="explorateur" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium border-t-2 border-transparent">
+        <span class="text-base leading-none">📋</span>
+        <span class="text-[11px]">15 Promesses</span>
+      </button>
+      <button type="button" data-bottom-tab="indicateurs" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium border-t-2 border-transparent">
+        <span class="text-base leading-none">📈</span>
+        <span class="text-[11px]">Chiffres</span>
+      </button>
+      <button type="button" data-bottom-tab="sources" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium border-t-2 border-transparent">
+        <span class="text-base leading-none">🏛️</span>
+        <span class="text-[11px]">Sources</span>
+      </button>
+    </div>
+  </nav>
+
+  <footer class="bg-slate-900 text-slate-300 py-7 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-bold text-white text-sm">Observatoire Factuel — Vérification des Engagements Politiques</p>
+        <p class="text-slate-400 mt-1">Données arrêtées au 10 décembre 2026 · Sources : Moniteur belge, Cour des comptes, BNB, ICN, BFP, Statbel, ONEM, INAMI, SPF Finances, Cour constitutionnelle.</p>
+      </div>
+      <a href="#synthese" onclick="if(window.innerWidth<768)switchMobileSection('synthese')" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition">↑ Haut de page</a>
+    </div>
+  </footer>
+
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/65 backdrop-blur-xs sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border-t sm:border border-stone-200 p-5 sm:p-7 space-y-4 sm:space-y-5">
+      <div class="w-10 h-1.5 bg-stone-300 rounded-full mx-auto sm:hidden"></div>
+      <div class="flex items-start justify-between gap-3 border-b border-stone-200 pb-3.5">
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap mb-1.5" id="modalBadges"></div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="px-3 py-2 rounded-xl bg-stone-100 active:bg-stone-200 text-slate-700 font-bold text-xs sm:text-sm shrink-0">✕ Fermer</button>
+      </div>
+      <div class="space-y-3.5 text-xs sm:text-sm text-slate-700">
+        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Propos &amp; engagement original de GLB</div>
+          <p id="modalOriginal" class="font-medium text-slate-900 leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Faits vérifiés, lois &amp; chiffres (organismes hors MR)</div>
+          <p id="modalFacts" class="leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#1E3A5F] mb-1">Évaluation comparative</div>
+          <p id="modalAnalysis" class="leading-relaxed"></p>
+        </div>
+        <div id="modalDeepDive" class="text-xs text-slate-600 leading-relaxed bg-white border border-stone-200 rounded-xl p-3.5 sm:p-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const promisesData = [
+      {
+        id: 1,
+        theme: "Fiscalité générale",
+        domain: "Fiscalité & Budget",
+        status: "Non respectée",
+        statusBadge: "Non respectée",
+        original: "« Pas de nouveaux impôts », refus d'une taxe sur les plus-values (août 2024), puis promesse en février 2025 d'une exonération après 10 ans de détention.",
+        shortFacts: "Loi du 6 avril 2026 : taxe de 10 % sur les plus-values financières dès le 1er janv. 2026, sans exemption à 10 ans. Loi-programme du 30 mai 2026 : comptes-titres doublés (0,30 %), VVPRbis à 18 %, hausse accises gaz/mazout ; dès le 1er mars 2026, TVA hôtels/campings doublée à 12 %.",
+        shortAssessment: "Ligne rouge franchie sur la fiscalité du capital et plusieurs taxes sectorielles. Seule une hausse des taux généraux de TVA (6/12/21 %) a été évitée.",
+        deepDive: "La loi du 6 avril 2026 (M.B. 21 avril, rétroactive au 1er janv. 2026) instaure un impôt général de 10 % sur les plus-values sur actifs financiers (actions, ETF, obligations, fonds, branches 21/23, crypto-actifs, or). Malgré l'exonération des plus-values historiques au 31/12/2025, une franchise de 10 000 €/an (reportable jusqu'à 15 000 €) et un barème progressif pour participations ≥ 20 %, l'exonération après 10 ans annoncée par GLB est absente. S'y ajoutent : doublement de la taxe sur les comptes-titres > 1 M€ (0,15 % → 0,30 %), VVPRbis relevé de 15 % à 18 %, frais de 2 € sur colis hors UE, réduction de l'avantage fiscal sur les dons aux ASBL (un don de 100 € coûte 70 € au lieu de 55 €), baisse de déductibilité des rentes alimentaires (80 % → 60 % → 50 %), TVA hôtels/campings doublée de 6 % à 12 % (SPF Finances) et hausse des accises sur le gaz (8,72 → 10,31 €/MWh) et le mazout (17,30 → 23,00 €/1 000 L)."
+      },
+      {
+        id: 2,
+        theme: "Pouvoir d'achat & Indexation",
+        domain: "Travail & Pouvoir d'achat",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement respectée",
+        original: "« Au moins 500 € nets de plus en travaillant » (différentiel travail/inactivité) et refus d'un saut d'index (« il n'a jamais été question d'un saut d'index »).",
+        shortFacts: "Loi IPP du 15 juil. 2026 : baisse du précompte de base de 8,47 €/mois dès nov. 2026 (~69–100 €/mois visés en 2030), mais quotient conjugal divisé par deux (-100 €/mois pour ~500 000 ménages, Degand Partners). Selon l'OECCBB citant UAntwerpen (2025), 94,5 % avaient déjà 500 € d'écart. Indexation plafonnée à 4 000 € bruts dès juin 2026.",
+        shortAssessment: "Réforme votée, mais loin d'un gain net immédiat de 500 € sur la fiche de paie ; différentiel déployé seulement en 2030 et déjà existant dans la quasi-totalité des cas. Saut d'index partiel instauré au-delà de 4 000 € bruts.",
+        deepDive: "L'arrêté royal du 27 sept. 2026 relève la quotité exemptée de 11 170 € à 11 550 € au 1er nov. 2026, soit une baisse du précompte de base de 8,47 €/mois (~20,15 €/mois avec l'indexation barémique selon Acerta). L'objectif complet de quotité exemptée (14 200 € en euros 2025) est repoussé à 2030 (~69 à 100 €/mois de gain de base ; jusqu'à 161 €/mois pour un parent isolé bas salaire). L'étude du Centre Herman Deleeck (Université d'Anvers, oct. 2025) montre que 94,5 % des sans-emploi reprenant un temps plein disposaient déjà d'un écart de 500 €/mois avant la réforme. Par ailleurs, la division par deux du quotient conjugal coûte environ 1 240 €/an (~100 €/mois) à ~500 000 ménages mono-actifs, et la loi-programme du 30 mai 2026 applique dès le 1er juin 2026 une « indexation en centimes » supprimant 2 % d'indexation au-delà de 4 000 € bruts/mois."
+      },
+      {
+        id: 3,
+        theme: "Chômage et taux d'emploi",
+        domain: "Travail & Pouvoir d'achat",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement (loi votée, hors cible)",
+        original: "Limiter les allocations à 2 ans (« 1/3 à l'emploi, 1/3 n'y avait pas droit, 1/3 au CPAS ») et atteindre 80 % de taux d'emploi (« 4 Wallons sur 5 »).",
+        shortFacts: "Loi du 18 juil. 2025 appliquée dès janv. 2026 : 137 130 fins de droit au 30 sept. 2026 (ONEM), dont 80 524 prolongés par la Cour constitutionnelle (10 sept. 2026). Retour au travail : 14,4 % salariés + 1,2 % indépendants ; CPAS : 43,1 % (59 089). Taux d'emploi Statbel : 73,0 % BE (T3 2026) et 67,6 % Wallonie (T2 2026).",
+        shortAssessment: "Promesse législative tenue (hors régime transitoire censuré), mais retour à l'emploi deux fois inférieur à la prédiction d'1/3, transfert massif vers les CPAS (631 M€ à près d'1 Md€ selon l'UVCW) et cible des 80 % hors de portée (BFP : 75,2 % en 2031).",
+        deepDive: "Selon le 4e monitoring de l'ONEM (30 sept. 2026), sur 137 130 personnes arrivées en fin de droit (dont 48,8 % en Wallonie à fin juin), seuls 15,6 % exercent un emploi (14,4 % salarié dont 37 % à 49,2 % d'intérim jugé non durable par l'ONEM, et 1,2 % indépendant), tandis que 43,1 % (59 089) émargent au RIS des CPAS (plus 13 688 refus de RIS) et 7,3 % basculent vers l'assurance maladie. Le taux de chômage BIT (Statbel) est passé de 5,8 % (2024) à 6,7 % au T3 2026. L'arrêt n° 96/2026 de la Cour constitutionnelle (10 sept. 2026) a en outre annulé partiellement le régime transitoire des trois premières vagues."
+      },
+      {
+        id: 4,
+        theme: "Finances publiques & Dette",
+        domain: "Fiscalité & Budget",
+        status: "Non respectée",
+        statusBadge: "Non respectée (à ce stade)",
+        original: "Ramener le déficit public sous la barre européenne des 3 % du PIB d'ici 2030, freiner la dette et « rassurer les marchés financiers ».",
+        shortFacts: "Déficit public passé de 4,4 % (2024) à 5,2 % du PIB (2025, ICN/Cour des comptes), prévu entre 4,9 % et 5,3 % en 2026 puis 5,5 % en 2027 (BNB, Commission UE) ; dette à 108,1 % (2025) vers ~111 % (2026). Dégradations Fitch (2025) et Moody's (avril 2026) ; blocage budgétaire fédéral en déc. 2026.",
+        shortAssessment: "Trajectoire budgétaire non inversée à mi-législature ; la Cour des comptes juge incertains les 16,3 Md€ d'effets attendus et la coalition échoue fin 2026 à boucler les 10 Md€ requis.",
+        deepDive: "Dans son 183e Cahier (28 oct. 2026), la Cour des comptes acte le non-respect des règles européennes et juge incertains les 16,3 Md€ d'économies attendues d'ici 2029. Les charges d'intérêts fédérales passent de 12,7 Md€ (2026) à 23,7 Md€ projetés en 2031 (SPF BOSA) et les dépenses de défense grimpent vers 1,9 % du PIB en 2028. Moody's a abaissé la note belge en avril 2026 (entraînant la Wallonie de A3 à Baa1, où la dette directe est projetée à 32,8 Md€ fin 2026 et 37,6–40,3 Md€ fin 2029). À Bruxelles, la Cour des comptes a rendu une opinion défavorable sur le compte 2025 (nov. 2026) et chiffre le déficit 2027 à 735 M€."
+      },
+      {
+        id: 5,
+        theme: "Immobilier (Wallonie)",
+        domain: "Wallonie, Mobilité & Énergie",
+        status: "Respectée",
+        statusBadge: "Respectée",
+        original: "Abaisser les droits d'enregistrement de 12,5 % à 3 % dès le 1er janvier 2025 pour l'habitation propre et unique.",
+        shortFacts: "Décret du 5 déc. 2024 en vigueur depuis le 1er janv. 2025, confirmé au budget 2027–2029. Transactions 2025 : +16,7 % (Fednot : 66 630 actes) et +23 % sur logements existants (Statbel) ; part des 18–35 ans sur appartements passée de 32 % à 38 %.",
+        shortAssessment: "Respect intégral du taux et du calendrier, sans plafond de prix. Contrepartie : suppression du chèque-habitat et de l'abattement primo-acquéreur ; coût budgétaire évalué à ~250 M€ en 2025 dans les débats.",
+        deepDive: "Confirmée sans plafond de prix dans le budget wallon 2027–2029 (12 oct. 2026), la réforme a dopé les ventes en 2025 (+19,2 % pour les maisons et +40,4 % pour les appartements selon Statbel). Au T2 2026, la Wallonie est la seule Région en croissance (+1,2 % vs -2,9 % en Flandre et -0,4 % à Bruxelles). En contrepartie, la suppression du chèque-habitat (jusqu'à 1 520 €/an pendant 20 ans), de l'abattement primo-acquéreur (40 000 €) et du taux réduit de 6 % tempère le gain net de long terme pour certains ménages modestes."
+      },
+      {
+        id: 6,
+        theme: "Successions (Wallonie)",
+        domain: "Wallonie, Mobilité & Énergie",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement (revue à la baisse)",
+        original: "Réduire de 50 % chaque tranche des droits de succession wallons dès le 1er janvier 2028 (coût estimé à 400 M€/an).",
+        shortFacts: "Décret initial de déc. 2024 (coût ~400 M€) révisé le 12 oct. 2026 (ramené à ~200 M€) : abandon de la division par deux en ligne directe (taux max maintenu à 30 %) au profit d'un abattement de 75 000 €/héritier ; plafond à 50 % hors ligne directe (au lieu de 33–40 %). Donations divisées par 2 maintenues.",
+        shortAssessment: "Recul net par rapport à la promesse initiale pour les patrimoines moyens-élevés et collatéraux, même si ~62 % des successions en ligne directe seront exonérées. Nouveau décret pas encore voté fin 2026.",
+        deepDive: "Sous contrainte budgétaire, l'enveloppe a été divisée par deux le 12 oct. 2026. Selon les simulations du cabinet Pareto, sur 500 000 € transmis en ligne directe à un enfant unique, le gain n'est plus que de ~3 250 € (facture ramenée de ~86 000 € à 82 750 €) au lieu de la réduction de moitié votée en 2024. Hors ligne directe, le taux maximal passe de 65–80 % à 50 % (au lieu de 33–40 % promis). Seule la division par deux des droits de donation immobilière (27 % → 14 % en ligne directe) est maintenue pour 2028."
+      },
+      {
+        id: 7,
+        theme: "Vignette autoroutière",
+        domain: "Wallonie, Mobilité & Énergie",
+        status: "Non respectée",
+        statusBadge: "Non respectée",
+        original: "Faire payer les automobilistes étrangers avec « 0 € de plus » / « aucun impact sur votre portefeuille » pour les Belges (10 juillet 2026).",
+        shortFacts: "Accord interrégional de juillet 2026 (en vigueur au 1er mai 2027) : 90 à 125 €/an. Les baisses wallonnes de taxe de circulation (-40 à -75 €) laissent un surcoût net de +25 à +85 €/an (règles UE Eurovignette), reconnu officiellement par le MR (V. De Bue) le 2 déc. 2026.",
+        shortAssessment: "Rupture directe et officiellement reconnue de la promesse de neutralité fiscale formulée par GLB en juillet 2026.",
+        deepDive: "La vignette coûtera 90 €/an (électriques), 100 €/an (Euro 4+) et 125 €/an (Euro 0–3). L'article 7.5 de la directive européenne Eurovignette interdisant de compenser intégralement la vignette pour les résidents nationaux, les ristournes wallonnes de taxe de circulation annoncées le 12 oct. 2026 (-75 € pour 751–1 950 cm³, -56,26 € pour électriques/≤750 cm³, -60 € pour 1 951–3 050 cm³, -40 € au-delà) laissent un surcoût de +25 € à +85 €/an. Le 2 déc. 2026, la cheffe de groupe MR Valérie De Bue a reconnu sur Matin Première ce coût net supplémentaire pour les conducteurs belges."
+      },
+      {
+        id: 8,
+        theme: "Réforme des pensions",
+        domain: "Social & Santé",
+        status: "Respectée",
+        statusBadge: "Respectée (en droit)",
+        original: "Supprimer les régimes spéciaux et assainir la facture budgétaire du vieillissement démographique.",
+        shortFacts: "Loi du 28 mai 2026 (M.B. 1er juin) : malus pension (2 à 5 %), fin des tantièmes préférentiels, limitation de la péréquation et de l'indexation. Selon le BFP (avril 2026), le coût du vieillissement à l'horizon 2070 diminue d'1,3 pt de PIB (-1/3).",
+        shortAssessment: "Réforme structurelle votée avec effet budgétaire à long terme validé par le BFP, mais au prix d'un recul du taux de remplacement en 2070 (-15,2 % fonctionnaires, -7,2 % salariés) et sous recours à la Cour constitutionnelle (nov. 2026).",
+        deepDive: "La loi du 28 mai 2026 instaure dès 2027 un malus pension définitif de 2 % à 5 % par année d'anticipation si la double condition (35 ans × 156 jours prestés et 7 020 jours effectifs) n'est pas remplie, supprime les tantièmes préférentiels, plafonne la péréquation des fonctionnaires, décale l'indexation de 3 mois et plafonne à 40 € bruts/mois l'indexation des pensions > 2 000 € bruts lors de deux indexations. Vingt organisations (« Coalition Pension ») ont saisi la Cour constitutionnelle le 26 nov. 2026."
+      },
+      {
+        id: 9,
+        theme: "Malades de longue durée",
+        domain: "Social & Santé",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement (stock en hausse)",
+        original: "Activer 100 000 malades, sanctionner les abus (« près de la moitié ne le sont pas réellement ») et responsabiliser les mutuelles.",
+        shortFacts: "Lois en vigueur au 1er janv. et 1er déc. 2026 (sanctions 10 %, certificats max 3 mois, cotisation patronale 30 %). Fin 2025, l'INAMI recense un record de 576 643 invalides (+17,92 % depuis 2021 ; coût total incapacités : 15,07 Md€, Cour des comptes) ; contrôles ciblés INAMI : 23,9–25,2 % de fins de reconnaissance.",
+        shortAssessment: "Arsenal de contrôle voté, mais l'affirmation de GLB (« près de la moitié ») est contredite par l'INAMI ; la Cour des comptes (oct. 2026) doute des 1,67 Md€ d'économies et la cible est ramenée à 75 161 sorties.",
+        deepDive: "Même sur deux cohortes ciblées parmi les plus à risque (994 jeunes < 28 ans et 975 assurés < 40 ans avec troubles mentaux sans parcours de réinsertion), le rapport INAMI du 20 mai 2026 confirme l'invalidité dans 52,6 % et 69,3 % des dossiers, mettant fin à la reconnaissance dans 23,9 % et 25,2 % des cas. Dans son 183e Cahier sécurité sociale (30 oct. 2026), la Cour des comptes relève que l'objectif d'ici 2029 a été abaissé de 90 204 à 75 161 sorties et juge non documentée l'hypothèse de 1,67 Md€ d'économies."
+      },
+      {
+        id: 10,
+        theme: "Relance du nucléaire",
+        domain: "Wallonie, Mobilité & Énergie",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement respectée",
+        original: "Abroger la loi de sortie du nucléaire (2003), prolonger le parc existant et viser un socle de 4 GW / nouveaux réacteurs et SMR.",
+        shortFacts: "Loi du 17 mai 2025 abrogeant la sortie du nucléaire ; closing Doel 4 et Tihange 3 (2 GW) jusqu'en 2035. Mais Doel 1, Doel 2 et Tihange 1 ont fermé définitivement en 2025, et 0 % de nucléaire d'avril à oct. 2026 (Elia). Lettre d'intention (30 avril 2026) pour racheter le parc d'Engie.",
+        shortAssessment: "Victoire législative nette, mais capacité réelle plafonnée à 2 GW, aucun chantier de nouveau réacteur/SMR engagé et alertes d'Itinera (déc. 2026) sur le transfert de passifs publics (12 Md€ de stockage géologique).",
+        deepDive: "Malgré l'abrogation de la loi de 2003, Doel 1 (fév. 2025), Tihange 1 (sept. 2025) et Doel 2 (nov. 2025) ont fermé définitivement, et la Belgique a fonctionné sans aucune production nucléaire du 4 avril au 14 oct. 2026 durant les travaux de prolongation de Doel 4 et Tihange 3 (Elia / ENTSO-E). L'institut Itinera (déc. 2026) met en garde contre la lettre d'intention du 30 avril 2026 visant à racheter les actifs nucléaires d'Engie, soulignant que le devis NIRAS du stockage géologique a quadruplé à 12 Md€ (prix 2019)."
+      },
+      {
+        id: 11,
+        theme: "Zones basses émissions (LEZ)",
+        domain: "Wallonie, Mobilité & Énergie",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement (Wallonie oui, BXL non)",
+        original: "Supprimer les LEZ en Wallonie et reporter / assouplir fortement le calendrier bruxellois.",
+        shortFacts: "Wallonie : décret LEZ abrogé le 29 avril 2024 (0 zone active). Bruxelles : Cour constitutionnelle annule le report à 2027 (sept. 2025) ; diesel Euro 5 et essence Euro 2 bannis dès janv. 2026 et 2 907 amendes de 350 € envoyées au 14 oct. 2026 (Bruxelles Fiscalité).",
+        shortAssessment: "Promesse tenue en Wallonie, mais échec juridique à Bruxelles où l'assouplissement voulu par le gouvernement reste bloqué par le Conseil d'État fin 2026.",
+        deepDive: "La Cour constitutionnelle a annulé le report bruxellois en septembre 2025 au nom du principe de standstill lié au droit à la santé. Depuis le 1er juillet 2026, Bruxelles Fiscalité a envoyé 30 975 avertissements puis 2 907 amendes de 350 € (au 14 oct. 2026). Le projet d'assouplissement (pass annuel à 350 €) a reçu des avis critiques du Conseil d'État en février et septembre 2026. Par ailleurs, au niveau européen, l'interdiction des voitures thermiques neuves en 2035 reste en vigueur au 10 déc. 2026 malgré des votes préparatoires (87,5–90 %)."
+      },
+      {
+        id: 12,
+        theme: "Justice, Prisons & Police BXL",
+        domain: "Régalien, Institutions & École",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement (police oui, prisons non)",
+        original: "« Toutes les peines prononcées doivent être exécutées », renvoyer les détenus étrangers, fusionner les 6 zones de police bruxelloises.",
+        shortFacts: "Fusion des 6 zones de police votée le 13 mai 2026 (effective ≤ 2028, sous recours). Retours de détenus sans séjour en hausse (+25 %, 1 239 sur 8 mois en 2026, EMN). Mais surpopulation record : ~13 500–13 600 détenus pour ~11 000 places, pics à 701–750 matelas au sol ; libérations anticipées prolongées jusque fin 2027.",
+        shortAssessment: "Fusion policière votée et hausse des expulsions de détenus, mais exécution de toutes les peines contredite par l'extension des libérations anticipées et l'absence d'accord pour louer des cellules à l'étranger.",
+        deepDive: "La fusion bruxelloise (dotée de 65 M€ sur 5 ans) est votée mais contestée devant la Cour constitutionnelle par Brulocalis. Côté prisons, le taux d'occupation atteint 124 % (4e pire d'Europe) et la part des détenus étrangers atteint 47 % (vs 43 % en avril 2024). Faute de places, le relèvement du seuil de libération conditionnelle reste gelé et deux lois d'urgence ont prolongé les libérations anticipées jusque fin 2027 (avec surveillance électronique de plein droit). Aucun accord de location de cellules à l'étranger (Kosovo/Estonie) n'est signé."
+      },
+      {
+        id: 13,
+        theme: "Asile & Migration",
+        domain: "Régalien, Institutions & École",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement respectée",
+        original: "Nationalité à 1 000 € + examen/B1, regroupement familial durci, doublement des centres fermés, 5 ans de carence pour l'aide sociale.",
+        shortFacts: "Nationalité à 1 000 € (juil. 2025, 1 030 € en 2026) ; regroupement familial durci (août 2025) ; déchéance élargie (fév. 2026). Asile : demandes -13 % en 2025 et taux de protection à 28,4 % (CGRA). Mais toujours 6 centres fermés (~635 places) et pas d'exclusion générale de 5 ans du RIS en vigueur.",
+        shortAssessment: "Durcissement effectif sur la nationalité, la famille et la déchéance ; en revanche, doublement des centres fermés, niveau B1/examen de citoyenneté et carence générale de 5 ans au CPAS ne sont pas concrétisés fin 2026.",
+        deepDive: "Selon le SPF Finances et Myria, les demandes de nationalité ont été divisées par deux après le pic d'anticipation de 2025 (69 017 obtentions), mais le niveau B1 et l'examen de citoyenneté ne sont pas entrés en vigueur. Au CGRA, les demandes d'asile ont reculé de 13 % en 2025 (34 439) et le taux de protection a chuté de 47,8 % à 28,4 %. En revanche, l'Office des étrangers recense toujours 6 centres fermés (~635 places, cible ramenée à +108 places) et la réforme du CPAS limite le dispositif à une réduction initiale à 70 % du RIS pour la protection subsidiaire/temporaire (loi du 25 nov. 2026)."
+      },
+      {
+        id: 14,
+        theme: "Institutions & Gouvernance",
+        domain: "Régalien, Institutions & École",
+        status: "Partiellement respectée",
+        statusBadge: "En cours / partiellement respectée",
+        original: "Supprimer le Sénat et les provinces wallonnes, couper les cabinets de 10 %, geler le financement des partis.",
+        shortFacts: "Sénat : procédure ouverte (mars–juil. 2026), mais 8 votes requis et issue incertaine (CRISP). Provinces : reportées au 1er janv. 2031, sans inventaire ni décret fin 2026. Ministres RW/FWB : 13 → 10 (-138,5 ETP), mais coupe de 10 % sur cabinets restants non tenue (Le Soir) ; gel d'indexation des dotations fédérales voté.",
+        shortAssessment: "Progrès symboliques (nombre de ministres, gel d'indexation des partis, coupes RTBF/WBI), mais abolition du Sénat et des provinces non aboutie fin 2026 et forfaits défiscalisés des députés maintenus.",
+        deepDive: "Selon le CRISP (2026), la suppression du Sénat requiert au moins huit votes à majorité des deux tiers, demeure incertaine et n'aura aucun effet budgétaire avant 2029. En Wallonie, le ministre F. Desquesnes a confirmé le 26 nov. 2026 le report de la suppression politique des provinces au 1er janv. 2031, sans projet de décret. Les effectifs des cabinets wallons restants n'ont baissé que de 7,5 % (397 → 367 ETP, Le Soir), les partis ont perçu 86,5 M€ en 2025, le coût des parlements atteint 584,6 M€ (2026) et l'indemnité forfaitaire défiscalisée de 2 598 €/mois des députés (7,2 M€ de manque à gagner selon la Cour des comptes) est maintenue."
+      },
+      {
+        id: 15,
+        theme: "Enseignement (FWB)",
+        domain: "Régalien, Institutions & École",
+        status: "Partiellement respectée",
+        statusBadge: "Partiellement respectée",
+        original: "Interdire les GSM à l'école, rétablir le Décret Paysage strict et supprimer la nomination définitive des nouveaux enseignants.",
+        shortFacts: "Smartphones interdits dès sept. 2025 (décret 13 mars 2025) ; Décret Paysage strict appliqué dès sept. 2025 (~13 900 non finançables fin 2024–2025). En revanche, renoncement de fait à la fin des nominations reconnu par V. Glatigny en août 2026 (coût 500 M€).",
+        shortAssessment: "Deux mesures phares entrées en vigueur rapidement, mais abandon de la réforme la plus clivante du statut enseignant face à son coût budgétaire.",
+        deepDive: "L'interdiction de l'usage récréatif des smartphones (de la maternelle à la fin du secondaire) est entrée en vigueur à la rentrée 2025–2026, tout comme le rétablissement du Décret Paysage strict (60 crédits du bloc 1 en deux inscriptions). À l'inverse, en août 2026, la ministre MR Valérie Glatigny a publiquement reconnu qu'il était « probable » que la fin des nominations définitives des nouveaux enseignants — promesse phare du 11 juillet 2024 — ne voie pas le jour avant la fin de la législature en raison d'un coût budgétaire de transition estimé à 500 M€ (Trends-Tendances)."
+      }
+    ];
+
+    const sourcesData = [
+      { name: "Cour des comptes", category: "Budget & Économie", role: "183e Cahier budgétaire & sécurité sociale (oct. 2026), audits Wallonie & Bruxelles (nov. 2026), évaluation indemnités parlementaires." },
+      { name: "Banque nationale de Belgique (BNB) & ICN", category: "Budget & Économie", role: "Comptes nationaux 2025 (déficit 5,2 %, dette 108,1 %), projections macroéconomiques 2026–2027 (5,5 %) et créations nettes d'emplois." },
+      { name: "Bureau fédéral du Plan (BFP)", category: "Budget & Économie", role: "Perspectives économiques (taux d'emploi 75,2 % en 2031) et évaluation indépendante de la réforme des pensions à l'horizon 2070 (-1,3 pt PIB)." },
+      { name: "SPF Finances & SPF BOSA", category: "Budget & Économie", role: "Application taxe plus-values 10 %, comptes-titres 0,30 %, précompte IPP (-8,47 €/mois), droits nationalité (1 030 €) et charges d'intérêts." },
+      { name: "Commission européenne & Agences de notation", category: "Budget & Économie", role: "Prévisions d'automne (nov. 2026), directive Eurovignette art. 7.5 ; dégradations souveraines Fitch (2025) et Moody's (avril 2026)." },
+      { name: "Statbel (Office belge de statistique)", category: "Emploi & Social", role: "Enquête forces de travail : taux d'emploi BE (73,0 % T3 2026) et Wallonie (67,6 % T2 2026), chômage BIT (6,7 %), volumes immobiliers (+23 %)." },
+      { name: "ONEM (Office national de l'emploi)", category: "Emploi & Social", role: "4e monitoring de la limitation du chômage (30 sept. 2026) : 137 130 fins de droit, 15,6 % retour à l'emploi, 43,1 % CPAS, 80 524 prolongations." },
+      { name: "INAMI", category: "Emploi & Social", role: "Statistiques d'invalidité (576 643 invalides fin 2025, +17,92 %) et rapport de contrôles ciblés du 20 mai 2026 (23,9–25,2 % de fins de droit)." },
+      { name: "UVCW (Fédération des CPAS wallons)", category: "Emploi & Social", role: "Chiffrage du surcoût net à charge des communes lié au transfert des exclus du chômage (631 M€ pour le RIS seul à près d'1 Md€)." },
+      { name: "Centre Herman Deleeck (UAntwerpen) & OECCBB", category: "Emploi & Social", role: "Microsimulations de la réforme IPP (94,5 % avaient déjà 500 € d'écart avant la réforme ; pertes quotient conjugal analysées par Degand Partners)." },
+      { name: "Cour constitutionnelle & Conseil d'État", category: "Droit, Migration & Énergie", role: "Arrêt n° 96/2026 annulant partiellement le régime transitoire chômage ; annulation du report LEZ Bruxelles (sept. 2025) ; avis critiques LEZ 2026." },
+      { name: "Administration pénitentiaire & MNP", category: "Droit, Migration & Énergie", role: "Population détenue (~13 600 pour ~11 050 places, taux 124 %), pics de 701–750 matelas au sol et part des détenus étrangers (47 %)." },
+      { name: "Office des étrangers, CGRA, EMN & Myria", category: "Droit, Migration & Énergie", role: "Capacité des 6 centres fermés (635 places), renvois de détenus (+25 %, EMN), demandes d'asile (-13 %) et taux de protection CGRA (28,4 %)." },
+      { name: "Fednot (Fédération du Notariat)", category: "Budget & Économie", role: "Baromètre immobilier wallon 2025 (+16,7 % d'actes, 66 630 transactions) et hausse de la part des jeunes acheteurs de 18 à 35 ans (38 %)." },
+      { name: "Elia, ENTSO-E, AFCN & Institut Itinera", category: "Droit, Migration & Énergie", role: "Production nucléaire nulle d'avril à oct. 2026, prix de gros (>200 €/MWh) et audit d'Itinera (déc. 2026) sur le rachat Engie et les 12 Md€ NIRAS." },
+      { name: "CRISP (Centre de recherche et d'info socio-politiques)", category: "Droit, Migration & Énergie", role: "Analyse constitutionnelle de la procédure de suppression du Sénat (8 votes requis, issue incertaine avant 2029)." },
+      { name: "Bruxelles Fiscalité", category: "Droit, Migration & Énergie", role: "Bilan d'application de la LEZ bruxelloise (30 975 avertissements et 2 907 amendes de 350 € envoyées au 14 octobre 2026)." },
+      { name: "Moniteur belge & Parlements (Chambre, PW, FWB)", category: "Budget & Économie", role: "Textes promulgués (lois 17 mai 2025, 18 juil. 2025, 6 avril 2026, 28 mai 2026, 30 mai 2026, 15 juil. 2026 ; décrets wallons et FWB) et débats officiels." }
+    ];
+
+    function wrapLabel(str, maxLen = 15) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + (current ? ' ' : '') + word).length <= maxLen) {
+          current += (current ? ' ' : '') + word;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltipOptions = {
+      backgroundColor: '#0F172A',
+      titleColor: '#F8FAFC',
+      bodyColor: '#E2E8F0',
+      padding: 10,
+      cornerRadius: 8,
+      callbacks: {
+        title: function(items) {
+          if (!items.length) return '';
+          const lbl = items[0].label;
+          return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+        }
+      }
+    };
+
+    let statusChart, gapChart, budgetChart, unemploymentChart, walloniaChart, prisonChart;
+    let walloniaMode = 'vignette';
+    let activeMobileSection = 'synthese';
+    let showAllOnMobile = false;
+
+    function resizeAllCharts() {
+      setTimeout(() => {
+        [statusChart, gapChart, budgetChart, unemploymentChart, walloniaChart, prisonChart].forEach(c => {
+          if (c) c.resize();
+        });
+      }, 40);
+    }
+
+    function switchMobileSection(sectionId) {
+      activeMobileSection = sectionId;
+      const sections = document.querySelectorAll('.app-section');
+      sections.forEach(sec => {
+        if (window.innerWidth >= 768 || showAllOnMobile) {
+          sec.classList.remove('hidden');
+        } else {
+          if (sec.id === sectionId) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        }
+      });
+
+      document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.bottomTab === sectionId && !showAllOnMobile;
+        if (isTarget) {
+          btn.className = 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-[#1E3A5F] font-bold border-t-2 border-[#1E3A5F]';
+        } else {
+          btn.className = 'bottom-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium border-t-2 border-transparent';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+        const isTarget = btn.dataset.mobileNav === sectionId;
+        btn.className = isTarget
+          ? 'mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/20 text-white text-left ring-1 ring-amber-300/60'
+          : 'mobile-nav-item flex items-center gap-2 p-2.5 rounded-xl bg-white/10 text-slate-200 text-left';
+      });
+
+      if (window.innerWidth < 768) {
+        if (showAllOnMobile) {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      resizeAllCharts();
+    }
+
+    function initCharts() {
+      const ctxStatus = document.getElementById('overviewStatusChart').getContext('2d');
+      statusChart = new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+          labels: ['Respectées (2)', 'Partielles / En cours (10)', 'Non respectées (3)'],
+          datasets: [{
+            data: [2, 10, 3],
+            backgroundColor: ['#16A34A', '#D97706', '#DC2626'],
+            borderColor: '#FFFFFF',
+            borderWidth: 3,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const map = ['Respectée', 'Partiellement respectée', 'Non respectée'];
+              jumpToFilter(map[idx]);
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 11, font: { size: 10.5 }, color: '#334155' }
+            },
+            tooltip: {
+              ...commonTooltipOptions,
+              callbacks: {
+                ...commonTooltipOptions.callbacks,
+                label: function(ctx) {
+                  const total = 15;
+                  const pct = Math.round((ctx.raw / total) * 100);
+                  return ` ${ctx.raw} promesses (${pct} %)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const ctxGap = document.getElementById('overviewGapChart').getContext('2d');
+      gapChart = new Chart(ctxGap, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Gain IPP nov. 2026 (€/mois)'),
+            wrapLabel('Exclus au travail (%)'),
+            wrapLabel('Emploi Wallonie (%)'),
+            wrapLabel('Surcoût vignette (€/an)')
+          ],
+          datasets: [
+            {
+              label: 'Promesse GLB',
+              data: [500, 33.3, 80.0, 0],
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            },
+            {
+              label: 'Réalité (fin 2026)',
+              data: [8.47, 15.6, 67.6, 55],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 10 }, color: '#475569' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 10 }, color: '#1E293B' }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 11, font: { size: 10.5 }, color: '#334155' }
+            },
+            tooltip: {
+              ...commonTooltipOptions,
+              callbacks: {
+                ...commonTooltipOptions.callbacks,
+                label: function(ctx) {
+                  const units = [' €/mois', ' %', ' %', ' €/an (25–85 €)'];
+                  return ` ${ctx.dataset.label} : ${ctx.raw}${units[ctx.dataIndex]}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const ctxBudget = document.getElementById('budgetChart').getContext('2d');
+      budgetChart = new Chart(ctxBudget, {
+        type: 'bar',
+        data: {
+          labels: ['2024', '2025', '2026 (UE)', '2027 (BNB)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Déficit (% PIB)',
+              data: [4.4, 5.2, 5.2, 5.5],
+              backgroundColor: ['#64748B', '#DC2626', '#DC2626', '#B91C1C'],
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Cible UE (3 %)',
+              data: [3.0, 3.0, 3.0, 3.0],
+              borderColor: '#16A34A',
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Dette (% PIB)',
+              data: [104.0, 108.1, 111.0, 113.5],
+              borderColor: '#1E3A5F',
+              backgroundColor: '#1E3A5F',
+              borderWidth: 2.5,
+              pointRadius: 3.5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              min: 0,
+              max: 7,
+              ticks: { callback: v => v + '%', font: { size: 10 } },
+              grid: { color: '#F1F5F9' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 95,
+              max: 120,
+              ticks: { callback: v => v + '%', font: { size: 10 } },
+              grid: { drawOnChartArea: false }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10.5 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+            tooltip: commonTooltipOptions
+          }
+        }
+      });
+
+      const ctxUnemp = document.getElementById('unemploymentChart').getContext('2d');
+      unemploymentChart = new Chart(ctxUnemp, {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Retour emploi'),
+            wrapLabel('Basculés CPAS'),
+            wrapLabel('Sans droit / Autres')
+          ],
+          datasets: [
+            {
+              label: 'Prédiction GLB',
+              data: [33.3, 33.3, 33.3],
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            },
+            {
+              label: 'Constat ONEM',
+              data: [15.6, 43.1, 41.3],
+              backgroundColor: ['#D97706', '#DC2626', '#1E3A5F'],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              min: 0,
+              max: 55,
+              ticks: { callback: v => v + '%', font: { size: 10 } },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+            tooltip: {
+              ...commonTooltipOptions,
+              callbacks: {
+                ...commonTooltipOptions.callbacks,
+                label: function(ctx) {
+                  return ` ${ctx.dataset.label} : ${ctx.raw} %`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const ctxWallonia = document.getElementById('walloniaChart').getContext('2d');
+      walloniaChart = new Chart(ctxWallonia, {
+        type: 'bar',
+        data: getWalloniaChartData('vignette'),
+        options: getWalloniaChartOptions('vignette')
+      });
+
+      const ctxPrison = document.getElementById('prisonChart').getContext('2d');
+      prisonChart = new Chart(ctxPrison, {
+        type: 'bar',
+        data: {
+          labels: ['2023', '2024', '2025', '2026'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Détenus',
+              data: [11091, 12100, 13100, 13600],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Places (~11 050)',
+              data: [11050, 11050, 11050, 11050],
+              borderColor: '#16A34A',
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Matelas au sol',
+              data: [225, 250, 600, 750],
+              borderColor: '#DC2626',
+              backgroundColor: '#DC2626',
+              borderWidth: 2.5,
+              pointRadius: 3.5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              min: 8000,
+              max: 15000,
+              ticks: { font: { size: 10 } },
+              grid: { color: '#F1F5F9' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 0,
+              max: 900,
+              ticks: { font: { size: 10 } },
+              grid: { drawOnChartArea: false }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10.5 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+            tooltip: commonTooltipOptions
+          }
+        }
+      });
+    }
+
+    function getWalloniaChartData(mode) {
+      if (mode === 'vignette') {
+        return {
+          labels: [
+            wrapLabel('Électrique / ≤750cm³'),
+            wrapLabel('Euro 4+ (751–1950)'),
+            wrapLabel('Moyenne (1951–3050)'),
+            wrapLabel('Ancien Euro 0–3')
+          ],
+          datasets: [
+            {
+              label: 'Vignette (€/an)',
+              data: [90, 100, 100, 125],
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            },
+            {
+              label: 'Surcoût net (€/an)',
+              data: [33.74, 25.0, 40.0, 85.0],
+              backgroundColor: '#DC2626',
+              borderRadius: 5
+            }
+          ]
+        };
+      }
+      return {
+        labels: [
+          wrapLabel('Actes Fednot (+%)'),
+          wrapLabel('Existants Statbel'),
+          wrapLabel('Maisons Statbel'),
+          wrapLabel('Appartements')
+        ],
+        datasets: [
+          {
+            label: 'Hausse ventes 2025 (%)',
+            data: [16.7, 23.0, 19.2, 40.4],
+            backgroundColor: '#16A34A',
+            borderRadius: 5
+          }
+        ]
+      };
+    }
+
+    function getWalloniaChartOptions(mode) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: v => mode === 'vignette' ? v + '€' : '+' + v + '%',
+              font: { size: 10 }
+            },
+            grid: { color: '#F1F5F9' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 9.5 } }
+          }
+        },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+          tooltip: {
+            ...commonTooltipOptions,
+            callbacks: {
+              ...commonTooltipOptions.callbacks,
+              label: function(ctx) {
+                const suffix = mode === 'vignette' ? ' €/an' : ' %';
+                return ` ${ctx.dataset.label} : ${ctx.raw}${suffix}`;
+              }
+            }
+          }
+        }
+      };
+    }
+
+    let currentStatus = 'ALL';
+    let currentDomain = 'ALL';
+    let currentSearch = '';
+    let viewMode = 'cards';
+
+    function getStatusBadgeClasses(status) {
+      if (status === 'Respectée') {
+        return {
+          pill: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          border: 'border-l-emerald-600',
+          icon: '✓'
+        };
+      }
+      if (status === 'Non respectée') {
+        return {
+          pill: 'bg-red-100 text-red-800 border-red-200',
+          border: 'border-l-red-600',
+          icon: '✕'
+        };
+      }
+      return {
+        pill: 'bg-amber-100 text-amber-800 border-amber-200',
+        border: 'border-l-amber-500',
+        icon: '◐'
+      };
+    }
+
+    function filterPromises() {
+      return promisesData.filter(item => {
+        const matchStatus = currentStatus === 'ALL' || item.status === currentStatus;
+        const matchDomain = currentDomain === 'ALL' || item.domain === currentDomain;
+        const q = currentSearch.trim().toLowerCase();
+        const matchSearch = !q ||
+          item.theme.toLowerCase().includes(q) ||
+          item.original.toLowerCase().includes(q) ||
+          item.shortFacts.toLowerCase().includes(q) ||
+          item.shortAssessment.toLowerCase().includes(q) ||
+          item.deepDive.toLowerCase().includes(q);
+        return matchStatus && matchDomain && matchSearch;
+      });
+    }
+
+    function renderPromises() {
+      const filtered = filterPromises();
+      document.getElementById('resultsCounter').textContent = `${filtered.length} engagement${filtered.length > 1 ? 's' : ''} sur ${promisesData.length}`;
+
+      const cardsContainer = document.getElementById('promisesCardsContainer');
+      const tableBody = document.getElementById('promisesTableBody');
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `<div class="col-span-full bg-white rounded-xl p-8 text-center border border-stone-200 text-slate-500 text-xs sm:text-sm">Aucune promesse ne correspond à ces critères.</div>`;
+        tableBody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Aucun résultat trouvé.</td></tr>`;
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered.map(item => {
+        const style = getStatusBadgeClasses(item.status);
+        return `
+          <article onclick="openModal(${item.id})" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-6 border border-stone-200 border-l-4 ${style.border} shadow-sm card-hover flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-semibold text-slate-500 bg-stone-100 px-2 py-0.5 rounded">${item.domain}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.pill}">${style.icon} ${item.statusBadge}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${item.id}. ${item.theme}</h3>
+              <div class="p-2.5 sm:p-3 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
+                <span class="font-bold text-slate-600 uppercase tracking-wide block mb-0.5 text-[10px]">Promesse GLB :</span>
+                <span class="text-slate-800">${item.original}</span>
+              </div>
+              <div class="hidden sm:block text-xs text-slate-700 leading-relaxed">
+                <span class="font-bold text-[#1E3A5F] uppercase tracking-wide block mb-0.5 text-[10px]">Faits &amp; chiffres (hors MR) :</span>
+                ${item.shortFacts}
+              </div>
+              <div class="text-xs text-slate-700 bg-stone-50 p-2.5 sm:p-3 rounded-lg border border-stone-200/70 leading-relaxed">
+                <span class="font-bold text-slate-900 block mb-0.5 text-[11px]">Verdict :</span>
+                ${item.shortAssessment}
+              </div>
+            </div>
+            <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+              <span class="sm:hidden text-[11px] text-slate-400">Chiffres &amp; lois</span>
+              <span class="text-xs font-bold text-[#1E3A5F] ml-auto">Voir les faits &amp; textes de loi →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      tableBody.innerHTML = filtered.map(item => {
+        const style = getStatusBadgeClasses(item.status);
+        return `
+          <tr class="hover:bg-stone-50 transition align-top">
+            <td class="px-4 py-3.5 max-w-xs">
+              <div class="font-bold text-slate-900">${item.id}. ${item.theme}</div>
+              <div class="text-xs text-slate-600 mt-1">${item.original}</div>
+            </td>
+            <td class="px-4 py-3.5 whitespace-nowrap">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full border ${style.pill}">${style.icon} ${item.statusBadge}</span>
+            </td>
+            <td class="px-4 py-3.5 text-xs text-slate-700 leading-relaxed max-w-md">${item.shortFacts}</td>
+            <td class="px-4 py-3.5 text-xs text-slate-700 leading-relaxed max-w-sm">
+              <div>${item.shortAssessment}</div>
+              <button type="button" onclick="openModal(${item.id})" class="mt-2 font-bold text-[#1E3A5F] hover:underline">Détails &amp; lois →</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) {
+      const item = promisesData.find(p => p.id === id);
+      if (!item) return;
+      const style = getStatusBadgeClasses(item.status);
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="text-[11px] font-semibold text-slate-600 bg-stone-100 px-2 py-0.5 rounded">${item.domain}</span>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${style.pill}">${style.icon} ${item.statusBadge}</span>
+      `;
+      document.getElementById('modalTitle').textContent = `${item.id}. ${item.theme}`;
+      document.getElementById('modalOriginal').textContent = item.original;
+      document.getElementById('modalFacts').textContent = item.shortFacts;
+      document.getElementById('modalAnalysis').textContent = item.shortAssessment;
+      document.getElementById('modalDeepDive').innerHTML = `<strong class="text-slate-900 block mb-1">Précisions juridiques &amp; statistiques complètes :</strong>${item.deepDive}`;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function jumpToFilter(statusVal) {
+      currentStatus = statusVal;
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        if (btn.dataset.status === statusVal) {
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      renderPromises();
+      if (window.innerWidth < 768) {
+        switchMobileSection('explorateur');
+      } else {
+        document.getElementById('explorateur').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderSources(cat = 'ALL') {
+      const list = cat === 'ALL' ? sourcesData : sourcesData.filter(s => s.category === cat);
+      document.getElementById('sourcesGrid').innerHTML = list.map(src => `
+        <div class="p-3.5 sm:p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between gap-1.5">
+          <div>
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-[#1E3A5F] bg-white px-2 py-0.5 rounded border border-stone-200">${src.category}</span>
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm mt-1.5">${src.name}</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${src.role}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      renderPromises();
+      renderSources('ALL');
+
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileDropdownMenu = document.getElementById('mobileDropdownMenu');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+      mobileMenuToggle.addEventListener('click', () => {
+        const isHidden = mobileDropdownMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileDropdownMenu.classList.remove('hidden');
+          mobileMenuToggle.setAttribute('aria-expanded', 'true');
+          mobileMenuIcon.textContent = '✕';
+        } else {
+          mobileDropdownMenu.classList.add('hidden');
+          mobileMenuToggle.setAttribute('aria-expanded', 'false');
+          mobileMenuIcon.textContent = '☰';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mobileDropdownMenu.classList.add('hidden');
+          mobileMenuToggle.setAttribute('aria-expanded', 'false');
+          mobileMenuIcon.textContent = '☰';
+          switchMobileSection(btn.dataset.mobileNav);
+        });
+      });
+
+      document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mobileDropdownMenu.classList.add('hidden');
+          mobileMenuToggle.setAttribute('aria-expanded', 'false');
+          mobileMenuIcon.textContent = '☰';
+          switchMobileSection(btn.dataset.bottomTab);
+        });
+      });
+
+      document.getElementById('mobileAllSectionsToggle').addEventListener('click', (e) => {
+        showAllOnMobile = !showAllOnMobile;
+        e.target.textContent = showAllOnMobile ? 'Mode onglets' : 'Tout afficher';
+        mobileDropdownMenu.classList.add('hidden');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.textContent = '☰';
+        switchMobileSection(activeMobileSection);
+      });
+
+      document.getElementById('toggleMethodMobile').addEventListener('click', () => {
+        const box = document.getElementById('methodTextMobile');
+        const arrow = document.getElementById('methodArrow');
+        const hidden = box.classList.toggle('hidden');
+        arrow.textContent = hidden ? '▾' : '▴';
+      });
+
+      document.getElementById('toggleTakeawaysMobile').addEventListener('click', () => {
+        const grid = document.getElementById('takeawaysGrid');
+        const arrow = document.getElementById('takeawaysArrow');
+        const hidden = grid.classList.toggle('hidden');
+        arrow.textContent = hidden ? '▾' : '▴';
+      });
+
+      document.getElementById('toggleMobileFilters').addEventListener('click', () => {
+        const panel = document.getElementById('filtersPanel');
+        const arrow = document.getElementById('filterDrawerArrow');
+        if (panel.classList.contains('hidden')) {
+          panel.classList.remove('hidden');
+          panel.classList.add('grid');
+          arrow.textContent = '▴';
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('grid');
+          arrow.textContent = '▾';
+        }
+      });
+
+      document.getElementById('mobileChartSelect').addEventListener('change', (e) => {
+        const selectedIdx = e.target.value;
+        document.querySelectorAll('.chart-card-item').forEach(card => {
+          if (card.dataset.chartCard === selectedIdx) {
+            card.classList.remove('hidden');
+            card.classList.add('flex');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('flex');
+          }
+        });
+        resizeAllCharts();
+      });
+
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.dataset.status;
+          document.querySelectorAll('.status-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('tab-inactive');
+          });
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+          renderPromises();
+        });
+      });
+
+      document.getElementById('domainFilter').addEventListener('change', (e) => {
+        currentDomain = e.target.value;
+        renderPromises();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderPromises();
+      });
+
+      document.getElementById('viewCardsBtn').addEventListener('click', () => {
+        viewMode = 'cards';
+        document.getElementById('promisesCardsContainer').classList.remove('hidden');
+        document.getElementById('promisesTableContainer').classList.add('hidden');
+        document.getElementById('viewCardsBtn').className = 'px-2.5 py-1 rounded bg-[#1E3A5F] text-white font-semibold';
+        document.getElementById('viewTableBtn').className = 'px-2.5 py-1 rounded bg-stone-100 text-slate-700 font-semibold hover:bg-stone-200';
+      });
+
+      document.getElementById('viewTableBtn').addEventListener('click', () => {
+        viewMode = 'table';
+        document.getElementById('promisesCardsContainer').classList.add('hidden');
+        document.getElementById('promisesTableContainer').classList.remove('hidden');
+        document.getElementById('viewTableBtn').className = 'px-2.5 py-1 rounded bg-[#1E3A5F] text-white font-semibold';
+        document.getElementById('viewCardsBtn').className = 'px-2.5 py-1 rounded bg-stone-100 text-slate-700 font-semibold hover:bg-stone-200';
+      });
+
+      document.getElementById('walloniaTabVignette').addEventListener('click', () => {
+        if (walloniaMode === 'vignette') return;
+        walloniaMode = 'vignette';
+        document.getElementById('walloniaTabVignette').className = 'px-2.5 py-1 rounded-md bg-[#1E3A5F] text-white font-semibold transition';
+        document.getElementById('walloniaTabImmo').className = 'px-2.5 py-1 rounded-md text-slate-700 font-semibold hover:bg-stone-200 transition';
+        document.getElementById('walloniaChartDesc').textContent = 'Solde annuel net (vignette autoroutière moins baisse de taxe de circulation wallonne) : surcoût de +25 € à +85 €/an reconnu par le MR le 2 déc. 2026.';
+        document.getElementById('walloniaChartFooter').innerHTML = '<strong>À retenir :</strong> L\'art. 7.5 de la directive Eurovignette interdit une compensation intégrale pour les Belges, contredisant la promesse de « 0 € de plus » (juil. 2026).';
+        walloniaChart.data = getWalloniaChartData('vignette');
+        walloniaChart.options = getWalloniaChartOptions('vignette');
+        walloniaChart.update();
+      });
+
+      document.getElementById('walloniaTabImmo').addEventListener('click', () => {
+        if (walloniaMode === 'immo') return;
+        walloniaMode = 'immo';
+        document.getElementById('walloniaTabImmo').className = 'px-2.5 py-1 rounded-md bg-[#1E3A5F] text-white font-semibold transition';
+        document.getElementById('walloniaTabVignette').className = 'px-2.5 py-1 rounded-md text-slate-700 font-semibold hover:bg-stone-200 transition';
+        document.getElementById('walloniaChartDesc').textContent = 'Hausse du volume des transactions immobilières en Wallonie en 2025 suite au passage des droits d\'enregistrement à 3 % (Fednot & Statbel).';
+        document.getElementById('walloniaChartFooter').innerHTML = '<strong>À retenir :</strong> La part des 18–35 ans dans les achats d\'appartements grimpe de 32 % à 38 % (Fednot). Au T2 2026, la Wallonie reste la seule Région en hausse (+1,2 %).';
+        walloniaChart.data = getWalloniaChartData('immo');
+        walloniaChart.options = getWalloniaChartOptions('immo');
+        walloniaChart.update();
+      });
+
+      document.querySelectorAll('.src-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.src-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('tab-inactive');
+          });
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+          renderSources(btn.dataset.cat);
+        });
+      });
+
+      document.getElementById('mobileSourceSelect').addEventListener('change', (e) => {
+        renderSources(e.target.value);
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+          document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('hidden'));
+          document.querySelectorAll('.chart-card-item').forEach(card => {
+            card.classList.remove('hidden');
+            card.classList.add('flex');
+          });
+        } else {
+          switchMobileSection(activeMobileSection);
+          const selIdx = document.getElementById('mobileChartSelect').value;
+          document.querySelectorAll('.chart-card-item').forEach(card => {
+            if (card.dataset.chartCard === selIdx) {
+              card.classList.remove('hidden');
+              card.classList.add('flex');
+            } else {
+              card.classList.add('hidden');
+              card.classList.remove('flex');
+            }
+          });
+        }
+        resizeAllCharts();
+      });
+    });
+  </script>
+</body>
+</html>
